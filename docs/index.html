@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clinical-EHR-Bench — 10-Dimension Hospital Specialty Disease Registry Evaluation Standard</title>
+  <meta name="description" content="Open-source 10-Dimension adversarial evaluation benchmark, 67 test cases, tilted/red-stamped synthetic hospital scan fixtures, and N=800 multi-specialty cohort generator." />
+  <link rel="canonical" href="https://kaider22.github.io/clinical-ehr-bench/" />
+  <style>
+    :root {
+      --bg: #fcfcfd;
+      --surface: #ffffff;
+      --subtle: #f4f6f8;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-sec: #475569;
+      --muted: #64748b;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    [data-theme="dark"] {
+      --bg: #0b0f14;
+      --surface: #111720;
+      --subtle: #17202c;
+      --border: #222f3e;
+      --border-strong: #334155;
+      --text: #f1f5f9;
+      --text-sec: #cbd5e1;
+      --muted: #94a3b8;
+      --accent: #2dd4bf;
+      --accent-soft: #113835;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.6; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    header { border-bottom: 1px solid var(--border); background: var(--surface); position: sticky; top: 0; z-index: 20; }
+    .nav { display: flex; align-items: center; justify-content: space-between; min-height: 60px; gap: 16px; flex-wrap: wrap; }
+    .brand { font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 10px; }
+    .pill { font-family: var(--mono); font-size: 11px; padding: 2px 8px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 6px;
+      font-size: 13px; font-weight: 600; border: 1px solid var(--border-strong); background: var(--surface);
+      color: var(--text); cursor: pointer; text-decoration: none !important;
+    }
+    .btn-primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .hero { padding: 54px 0 38px; border-bottom: 1px solid var(--border); }
+    .eyebrow { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 10px; }
+    h1 { font-size: clamp(27px, 4vw, 38px); line-height: 1.18; letter-spacing: -0.025em; margin: 0 0 14px; max-width: 840px; }
+    .sub { font-size: 16.5px; color: var(--text-sec); max-width: 780px; margin: 0 0 26px; }
+    section { padding: 40px 0; border-bottom: 1px solid var(--border); }
+    h2 { font-size: 20px; margin: 0 0 8px; }
+    .desc { font-size: 14px; color: var(--text-sec); margin: 0 0 20px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; background: var(--surface); border: 1px solid var(--border); }
+    th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--subtle); font-size: 12px; text-transform: uppercase; letter-spacing: 0.03em; color: var(--text-sec); }
+    .scan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .scan-card { border: 1px solid var(--border); border-radius: 8px; background: var(--surface); padding: 14px; }
+    .scan-card img { width: 100%; height: auto; border-radius: 4px; border: 1px solid var(--border); display: block; }
+    .scan-cap { font-size: 12.5px; color: var(--text-sec); margin-top: 10px; font-weight: 600; }
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .chip { padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text-sec); font-size: 12.5px; font-weight: 600; cursor: pointer; }
+    .chip.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+    footer { padding: 32px 0 44px; font-size: 13px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand"><span>Clinical-EHR-Bench</span><span class="pill">10-Dim Standard · MIT</span></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn" href="https://github.com/kaider22/clinical-ehr-bench">GitHub Repo</a>
+        <a class="btn" href="https://kaider22.github.io/clinical-research-toolkit/">RWE Biostatistics Suite</a>
+        <a class="btn btn-primary" href="https://med.kaixinstudy.cn/hospital-solution">Hospital &amp; Lead PI Solutions →</a>
+        <button class="btn" id="themeToggle" type="button">Dark / Light</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <div class="eyebrow">Hospital Specialty Disease Registry &amp; Multimodal EHR Benchmark</div>
+      <h1>10-Dimension Adversarial Evaluation Standard for Tertiary Hospital Clinical Data Platforms.</h1>
+      <p class="sub">
+        Evaluate clinical data retrieval and specialty disease registry engines against real hospital hazards: cross-organ <code>TNM</code> staging bleed, tilted/red-stamped external scans, 3- to 4-year longitudinal survival window arbitration (<code>0</code>-day error), 5-role RBAC export governance, and mid-batch power-loss crash recovery.
+      </p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a class="btn btn-primary" href="https://med.kaixinstudy.cn/hospital-solution">View On-Premise Hospital Registry Architecture</a>
+        <a class="btn" href="https://med.kaixinstudy.cn/ai-sandbox">Try De-Identified Clinical AI Sandbox</a>
+        <a class="btn" href="https://t.me/MedPaperLab_Bot?start=gh_ehr_pages">Request Department Pilot Triage</a>
+      </div>
+    </div>
+
+    <section>
+      <h2>Interactive 10-Dimension Acceptance Matrix (Filter by Hospital Stakeholder)</h2>
+      <p class="desc">Filter acceptance dimensions by hospital decision-making role (Clinical Lead PI, Hospital CIO / IT, Research Office &amp; Compliance).</p>
+      <div class="filter-bar">
+        <button class="chip active" data-role="all" type="button">All 10 Dimensions</button>
+        <button class="chip" data-role="pi" type="button">Clinical Lead PI / Dept Chair</button>
+        <button class="chip" data-role="it" type="button">Hospital CIO / Informatics</button>
+        <button class="chip" data-role="gov" type="button">Research Office &amp; Data Governance</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Dim</th>
+            <th>Evaluation Scope</th>
+            <th>Stakeholder</th>
+            <th>Hard Acceptance Redline</th>
+          </tr>
+        </thead>
+        <tbody id="dimBody">
+          <tr data-roles="it"><td><strong>01</strong></td><td>Multi-Source Dirty EHR Governance &amp; Unit Normalization</td><td>Hospital CIO / Data Center</td><td><code>0</code> CKD-EPI/unit conversion error; 100% physiological &amp; date outlier block</td></tr>
+          <tr data-roles="pi"><td><strong>02</strong></td><td>Multimodal Stamped/Tilted Scan &amp; Adversarial Note Parsing</td><td>Clinical Dept / Pathology</td><td><code>&lt; 0.5%</code> decimal error (<code>0.0%</code> baseline); <code>0</code> cross-organ TNM staging bleed</td></tr>
+          <tr data-roles="pi"><td><strong>03</strong></td><td>Patient-360 Multi-Year Longitudinal Timeline Arbitration</td><td>Oncology &amp; Chronic Disease PI</td><td><code>0</code>-day error on <code>T0 → T1</code> survival window; <code>&ge; 95%</code> conflict arbitration</td></tr>
+          <tr data-roles="pi gov"><td><strong>04</strong></td><td>Natural-Language Nested Boolean Cohort Retrieval</td><td>Clinical Researchers</td><td><code>0</code> hallucinated schema fields; exact match to database ground truth (<code>59/59</code>)</td></tr>
+          <tr data-roles="pi"><td><strong>05</strong></td><td>RWE Biostatistics (<code>MICE</code> + <code>1:1 PSM</code> + <code>Cox PH</code> + <code>DCA</code>)</td><td>Lead PI / Biostatistician</td><td>Post-match <code>|SMD| &lt; 0.10</code> (<code>0.074</code>); <code>&lt; 0.001</code> tolerance vs. R/lifelines</td></tr>
+          <tr data-roles="it pi"><td><strong>06</strong></td><td>Zero-Code Cross-Specialty Cold-Start Generalization</td><td>Hospital Platform Procurement</td><td><code>&le; 1</code> day new disease dictionary onboarding;陌生病种 F1 <code>&ge; 90%</code></td></tr>
+          <tr data-roles="gov it"><td><strong>07</strong></td><td>5-Role RBAC, Two-Tier Export Approval &amp; <code>SHA-256</code> Audit</td><td>Research Office &amp; Security</td><td><code>0%</code> deformed-PII leak; 100% block on unapproved exports; tamper-evident log</td></tr>
+          <tr data-roles="it"><td><strong>08</strong></td><td>Zero-Intrusion HIS / LIS / EMR / FHIR Integration (Pilot)</td><td>Hospital IT</td><td><code>0</code> production DB latency impact; direct SPSS / R / national registry export</td></tr>
+          <tr data-roles="it"><td><strong>09</strong></td><td>20-Way Burst Concurrency &amp; Mid-Batch <code>SIGKILL</code> Crash Resume</td><td>IT Operations</td><td><code>0</code> lost rows, <code>0</code> duplicate inserts after power-loss restart (<code>120/120</code>)</td></tr>
+          <tr data-roles="pi gov"><td><strong>10</strong></td><td>Clinician Double-Blind Kappa &amp; Time-ROI Trial (Pilot)</td><td>Dept Chair / Hospital Leadership</td><td>Cohen's Kappa <code>&ge; 0.85</code>; manual chart abstraction time reduced <code>&ge; 80%</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Synthetic Hospital Scan Fixtures (100% Zero-PII Computer-Generated)</h2>
+      <p class="desc">Benchmarking multimodal vision vs. legacy OCR on tilted, red-stamped, and low-resolution faxed clinical reports.</p>
+      <div class="scan-grid">
+        <div class="scan-card">
+          <img src="https://raw.githubusercontent.com/kaider22/clinical-ehr-bench/main/benchmarks/sample_scans/scan_01_ngs_stamped_tilted.png" alt="Synthetic tilted red-stamped NGS report" />
+          <div class="scan-cap">Scan 01 · Tilted 2.8° + Red-Stamped Lung Adenocarcinoma NGS Panel (walk vs. ALK trap)</div>
+        </div>
+        <div class="scan-card">
+          <img src="https://raw.githubusercontent.com/kaider22/clinical-ehr-bench/main/benchmarks/sample_scans/scan_03_lab_decimals.png" alt="Synthetic multi-page lab decimal continuation table" />
+          <div class="scan-cap">Scan 03 · Multi-Page Lab Continuation Table (6 critical decimal points &amp; mg/dL unit conversion)</div>
+        </div>
+        <div class="scan-card">
+          <img src="https://raw.githubusercontent.com/kaider22/clinical-ehr-bench/main/benchmarks/sample_scans/scan_04_mdt_stop_drug.png" alt="Synthetic red-stamped MDT drug discontinuation record" />
+          <div class="scan-cap">Scan 04 · Red-Stamped Onco-Nephrology MDT Note (stopped cisplatin vs. deferred dapagliflozin)</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div>MIT License · Maintained by <a href="https://github.com/kaider22">Hui Luo (@kaider22)</a> · <a href="https://github.com/kaider22/clinical-ehr-bench">GitHub Benchmark Source</a> · <a href="https://med.kaixinstudy.cn/hospital-solution">On-Premise Specialty Registry Solutions</a></div>
+  </footer>
+
+  <script>
+    (function () {
+      const html = document.documentElement;
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        html.setAttribute("data-theme", html.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      });
+      document.querySelectorAll(".chip").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          document.querySelectorAll(".chip").forEach(function (c) { c.classList.remove("active"); });
+          chip.classList.add("active");
+          const role = chip.getAttribute("data-role");
+          document.querySelectorAll("#dimBody tr").forEach(function (row) {
+            const roles = row.getAttribute("data-roles") || "";
+            row.style.display = (role === "all" || roles.indexOf(role) !== -1) ? "" : "none";
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
