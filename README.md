@@ -4,6 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-0284c7.svg)](LICENSE)
 [![Hospital & Lead PI Solutions](https://img.shields.io/badge/Hospital%20%26%20PI%20Solutions-Specialty%20Registries-0f766e.svg)](https://med.kaixinstudy.cn/hospital-solution)
 [![De-Identified AI Sandbox](https://img.shields.io/badge/Live%20Demo-De--Identified%20AI%20Sandbox-2563eb.svg)](https://med.kaixinstudy.cn/ai-sandbox)
+[![Interactive 10-Dim Matrix](https://img.shields.io/badge/GitHub%20Pages-10--Dim%20Interactive%20Matrix-0284c7.svg)](https://kaider22.github.io/clinical-ehr-bench/)
 [![Telegram Triage](https://img.shields.io/badge/Telegram-%40MedPaperLab__Bot-1d4ed8.svg?logo=telegram&logoColor=white)](https://t.me/MedPaperLab_Bot?start=gh_ehr_bench)
 
 **Open-source 10-Dimension adversarial evaluation specification, tilted/red-stamped synthetic hospital scan testbed, and `N=800` multi-specialty cohort generator for auditing Hospital Clinical Data Retrieval & Specialty Disease Research Platforms.**
