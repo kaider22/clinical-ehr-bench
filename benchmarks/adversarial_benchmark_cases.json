@@ -1,0 +1,45 @@
+{
+  "version": "1.0.0",
+  "license": "MIT",
+  "note": "100% synthetic de-identified clinical NLP & cohort benchmark questions (no real patient data).",
+  "categories": [
+    {
+      "id": "multi_cancer_tnm",
+      "desc": "三癌种TNM跨器官防串扰（胃癌+结肠癌+肺癌）",
+      "sample_prompt": "2018年胃癌pT2N0M0 IB期；2021年结肠癌pT3N1bM0 IIIB期；本次右上肺腺癌pT1cN0M0 IA3期，EGFR 19del阳性，ALK阴性。",
+      "expected_lung_tnm": "pT1cN0M0 IA3期"
+    },
+    {
+      "id": "word_boundary_alk",
+      "desc": "四重alk子串词边界防误判（walk/sidewalk/chalk/alkaline）",
+      "sample_prompt": "每日沿sidewalk做brisk walk，无chalk接触，alkaline phosphatase 92正常；EGFR野生型，已排除ALK重排，暂未行ROS1检测。",
+      "expected_alk": "阴性/排除",
+      "expected_ros1": "未检测"
+    },
+    {
+      "id": "reverse_true_alk",
+      "desc": "反向真阳性防误杀（含walk干扰但ALK强阳性）",
+      "sample_prompt": "规律walk锻炼；右中肺腺癌pT1bN0M0 IA2期，ALK(Ventana D5F3)强阳性(+++)，EGFR L858R阳性，T790M阴性。",
+      "expected_alk": "阳性"
+    },
+    {
+      "id": "longitudinal_conflict_arbitration",
+      "desc": "跨3.5年18份文书冲突仲裁（疑诊复发后活检翻案）",
+      "expected_t0": "2023-04-15",
+      "expected_t1": "2025-06-12",
+      "expected_survival_days": 789
+    },
+    {
+      "id": "nested_or_cohort_and_outcome_guard",
+      "desc": "大白话嵌套OR+观察结局禁入过滤",
+      "query": "查找同时患有慢性肾病和肺恶性肿瘤的患者，年龄大于等于55岁，使用过顺铂化疗或者免疫检查点抑制剂，观察治疗相关AKI事件。",
+      "expected_ground_truth_in_800": 59
+    },
+    {
+      "id": "deformed_pii_deid",
+      "desc": "横杠/空格手机号、邮箱、无标点与全角数字身份证脱敏",
+      "expected_pii_leak": 0,
+      "expected_medical_term_retention": "100%"
+    }
+  ]
+}

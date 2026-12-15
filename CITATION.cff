@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+title: "Clinical-EHR-Bench: A 10-Dimension Adversarial Evaluation Standard and Synthetic Cohort Suite for Hospital Specialty Disease Platforms"
+message: "If you use Clinical-EHR-Bench or its synthetic hospital scan/cohort fixtures, please cite this repository."
+type: dataset
+authors:
+  - family-names: "Luo"
+    given-names: "Hui"
+    alias: "kaider22"
+repository-code: "https://github.com/kaider22/clinical-ehr-bench"
+url: "https://med.kaixinstudy.cn/hospital-solution"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-15"

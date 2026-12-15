@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clinical-ehr-bench"
+version = "1.0.0"
+description = "10-Dimension adversarial evaluation benchmark, tilted/stamped synthetic hospital scan fixtures, and N=800 multi-specialty synthetic cohort generator for clinical data & specialty disease registry platforms."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+  { name = "Hui Luo" }
+]
+keywords = [
+  "clinical-nlp",
+  "ehr-benchmark",
+  "medical-ai",
+  "disease-registry",
+  "real-world-evidence",
+  "multimodal-ocr",
+  "de-identification",
+  "synthetic-health-data"
+]
+
+[project.urls]
+Homepage = "https://med.kaixinstudy.cn/hospital-solution"
+Repository = "https://github.com/kaider22/clinical-ehr-bench"
+"De-Identified Clinical AI Sandbox" = "https://med.kaixinstudy.cn/ai-sandbox"
+"Companion RWE Biostatistics Toolkit" = "https://github.com/kaider22/clinical-research-toolkit"
+
+[project.scripts]
+ehr-bench = "clinical_ehr_bench.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
